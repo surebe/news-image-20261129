@@ -1,7 +1,7 @@
 {
- "date_check": "CONFIRMED: official count or several outlets · OFFICIAL: an authority's word · REPORTED: one outlet or witnesses · CLAIM: one side's word, unverified · VOTING: polls open, no result yet. Every story happened, or was first reported, on Sunday 29 November 2026 (UTC). Left out as another day's news: Thursday's Hormuz tanker blast (26 Nov). Still to come: Spain's election result. Scenes are drawings.",
+ "date_check": "CONFIRMED: official count or several outlets · OFFICIAL: an authority's word · REPORTED: one outlet or witnesses · CLAIM: one side's word, unverified · VOTING: polls open, no result yet. Every story happened, or was first reported, on Sunday 29 November 2026 (UTC). Left out as another day's news: Thursday's Hormuz tanker blast (26 Nov). Scenes are drawings.",
  "date_line": "Sunday 29 November 2026",
- "deck": "Spain votes in a snap election · Iran claims two tankers mined off Hormuz · Taiwan's final count keeps Taipei blue",
+ "deck": "Spain's right wins; Sánchez concedes · Iran claims two tankers mined off Hormuz · Taiwan's final count keeps Taipei blue",
  "grid": [
   {
    "art": "dome_vote",
@@ -139,36 +139,36 @@
  "heroes": [
   {
    "art": "ballot_box",
-   "body": "38.7 million choose 350 Congress seats; 176 make a majority. Sánchez called the vote over his blocked housing plan.",
-   "cert": "REPORTED",
+   "body": "PP and Vox take 184 of 350 seats, past the 176 majority; the Socialists fall to 116. Sánchez concedes at 23:26.",
+   "cert": "CONFIRMED",
    "chart": [
     {
      "color": "#20507e",
-     "party": "PP",
-     "pct": "31.5%",
+     "party": "PP·UPN",
+     "pct": "134",
      "w": 88
     },
     {
      "color": "#c02718",
      "party": "PSOE",
-     "pct": "29%",
-     "w": 81
+     "pct": "116",
+     "w": 76
     },
     {
      "color": "#3d7a37",
      "party": "Vox",
-     "pct": "18%",
-     "w": 50
+     "pct": "52",
+     "w": 34
     }
    ],
-   "chart_note": "Polls project PP 187–195 of 350 seats; 176 = majority.",
-   "fact_strip": "350 SEATS · POLLS TO 20:00",
-   "headline": "Spain votes in a snap election the far right may decide",
+   "chart_note": "Final count: PP 132 + UPN 2 and Vox 52 make 184; 176 = majority.",
+   "fact_strip": "350 SEATS · FINAL COUNT",
+   "headline": "Spain's right wins the snap election; Sánchez concedes",
    "kicker": "MADRID · ELECTION",
    "num": 1,
    "region": "Europe",
    "source": "EL PAÍS · REUTERS",
-   "why": "First far-right share of power since Franco if PP and Vox win."
+   "why": "The right takes power in Madrid; Sánchez concedes at 23:26."
   },
   {
    "art": "tanker",
@@ -422,6 +422,27 @@
    "region": "N. America",
    "source": "NASA",
    "text": "Cygnus XL lifts 11,000 lb of cargo to the ISS"
+  },
+  {
+   "num": 48,
+   "place": "Kyiv",
+   "region": "Europe",
+   "source": "Wire reports",
+   "text": "Zelensky offers a front-line ceasefire"
+  },
+  {
+   "num": 49,
+   "place": "Inner Mongolia",
+   "region": "East Asia",
+   "source": "Xinhua · CGTN",
+   "text": "the Shenzhou-23 crew lands at 21:21"
+  },
+  {
+   "num": 50,
+   "place": "Sydney",
+   "region": "Oceania",
+   "source": "Guardian · Reuters",
+   "text": "Bondi hero Ahmed al-Ahmed receives the Cross of Valour"
   }
  ],
  "pins": [
@@ -551,6 +572,10 @@
   {
    "t": "19:00",
    "what": "Spain's polls close"
+  },
+  {
+   "t": "23:26",
+   "what": "Sánchez concedes"
   }
  ]
 }
