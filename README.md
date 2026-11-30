@@ -37,3 +37,5 @@ The pipeline lives under `build/`:
   dot-matrix world map with numbered pins from `assets/world.geo.json`
   (a standard world-outline GeoJSON, not shipped with this repo).
 - `render.py` — prints the page to the final 1024×1024 image.
+
+Render v5 (current entry.png): the v1 page with its scenes redrawn as one bold motif each, finished with light gradients, glows and soft shadows.
