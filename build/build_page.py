@@ -80,7 +80,7 @@ def _is_land(polys, lon, lat):
     return False
 
 
-def world_map_svg(pins, w=238, h=96):
+def world_map_svg(pins, w=238, h=104):
     with open(os.path.join(HERE, "assets", "world.geo.json")) as f:
         geo = json.load(f)
     polys = _land_polys(geo)
@@ -242,7 +242,7 @@ h1 .day-num { color: #b3231b; }
 .liners-head b { font-size: 11px; letter-spacing: 0.7px; color: #16324f; }
 .liners-head span { font-size: 8.6px; color: #7a6f57; font-style: italic; }
 .liners-cols { columns: 3; column-gap: 14px; margin-top: 4px; }
-.liner { font-size: 7.6px; line-height: 1.10; margin-bottom: 0.8px; break-inside: avoid; }
+.liner { font-size: 7.9px; line-height: 1.14; margin-bottom: 1.0px; break-inside: avoid; }
 .liner-num { color: #b3231b; font-weight: 800; }
 .liner-src { color: #7a6f57; }
 .mapbox { width: 252px; border: 1.2px solid #b9a888; background: #fbf7ec; padding: 5px 7px 4px; }
