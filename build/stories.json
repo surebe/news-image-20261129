@@ -1,581 +1,471 @@
 {
- "date_check": "CONFIRMED: official count or several outlets · OFFICIAL: an authority's word · REPORTED: one outlet or witnesses · CLAIM: one side's word, unverified · VOTING: polls open, no result yet. Every story happened, or was first reported, on Sunday 29 November 2026 (UTC). Left out as another day's news: Thursday's Hormuz tanker blast (26 Nov). Scenes are drawings.",
  "date_line": "Sunday 29 November 2026",
- "deck": "Spain's right wins; Sánchez concedes · Iran claims two tankers mined off Hormuz · Taiwan's final count keeps Taipei blue",
- "grid": [
+ "deck": "Spain's right wins power · Iran claims mines hit two tankers · Zelensky offers a front-line ceasefire",
+ "stats": [
   {
-   "art": "dome_vote",
-   "body": "Labor's 12-year run ends; the Coalition sweeps the state, Jess Wilson premier-elect.",
-   "cert": "CONFIRMED",
-   "headline": "Coalition wins Victoria; Wilson, 36, to be premier",
-   "kicker": "MELBOURNE · ELECTION",
-   "num": 4,
-   "region": "Oceania",
-   "source": "ABC · AAP",
-   "strip": "LABOR OUT"
+   "n": "184",
+   "label": "of 350 seats for PP and Vox"
   },
   {
-   "art": "podiums",
-   "body": "The caretaker PM offers a rotation, his rival first; Eisenkot has not accepted.",
-   "cert": "REPORTED",
-   "headline": "Netanyahu offers Eisenkot the first turn as PM",
-   "kicker": "JERUSALEM · POLITICS",
-   "num": 5,
-   "region": "Middle East",
-   "source": "REUTERS · BBC",
-   "strip": "ROTATION TALKS"
+   "n": "7,434,677",
+   "label": "yes votes, Taiwan referendum"
   },
   {
-   "art": "school_blast",
-   "body": "The depot blast beside the school is blamed on negligence; most victims are children.",
-   "cert": "CONFIRMED",
-   "headline": "School blast toll stands at 10 dead, 110 hurt",
-   "kicker": "ASADABAD · DISASTER",
-   "num": 6,
-   "region": "S. & C. Asia",
-   "source": "AP",
-   "strip": "10 DEAD · 110 HURT"
+   "n": "2–1",
+   "label": "Italy beat Spain, Davis Cup final"
   },
   {
-   "art": "wedding_strike",
-   "body": "Aircraft bombed a house readied for a wedding; a market and a school were also hit.",
-   "cert": "REPORTED",
-   "headline": "Strikes kill 21 at a wedding; 60 dead in three days",
-   "kicker": "MOE BYE · WAR",
-   "num": 7,
-   "region": "SE Asia",
-   "source": "AFP · BBC",
-   "strip": "21 KILLED"
+   "n": "140",
+   "label": "drones launched at Ukraine"
   },
   {
-   "art": "funeral",
-   "body": "The two guards are buried as MSF's toll reaches 17. Israel calls them Hamas, without evidence.",
-   "cert": "REPORTED",
-   "headline": "Funerals held for two MSF watchmen killed in Gaza",
-   "kicker": "GAZA CITY · WAR",
-   "num": 8,
-   "region": "Middle East",
-   "source": "MSF · REUTERS",
-   "strip": "MSF TOLL 17"
+   "n": "21",
+   "label": "killed at a Myanmar wedding"
   },
   {
-   "art": "intercepts",
-   "body": "Air defences stop missiles aimed at the capital; claimed airport hits are unconfirmed.",
-   "cert": "REPORTED",
-   "headline": "Saudi defences stop three Houthi missiles",
-   "kicker": "RIYADH · WAR",
-   "num": 9,
-   "region": "Middle East",
-   "source": "REUTERS · AL JAZEERA",
-   "strip": "MISSILES DOWNED"
-  },
-  {
-   "art": "drones_night",
-   "body": "Kyiv says 141 of 162 drones were downed; strikes hit 10 places, seven in Nizhyn.",
-   "cert": "OFFICIAL",
-   "headline": "Ukraine counts 162 drones in the night barrage",
-   "kicker": "KYIV · WAR",
-   "num": 10,
-   "region": "Europe",
-   "source": "AP · UKRAINE AF",
-   "strip": "162 LAUNCHED"
-  },
-  {
-   "art": "quake_city",
-   "body": "Off Manhattan Beach in the morning; 40 aftershocks follow, no major damage.",
-   "cert": "CONFIRMED",
-   "headline": "M5.0 quake rattles Los Angeles, 40 aftershocks",
-   "kicker": "LOS ANGELES · EARTHQUAKE",
-   "num": 11,
-   "region": "N. America",
-   "source": "USGS · CNN",
-   "strip": "M5.0"
-  },
-  {
-   "art": "swiss_ballot",
-   "body": "Four questions in a day: VAT for pensions, fireworks curbs, a couples' tax change, arms exports.",
-   "cert": "VOTING",
-   "headline": "Swiss vote on pensions, fireworks and taxes",
-   "kicker": "BERN · REFERENDUM",
-   "num": 12,
-   "region": "Europe",
-   "source": "SWI · REUTERS",
-   "strip": "4 QUESTIONS"
-  },
-  {
-   "art": "protest",
-   "body": "Thousands face water cannon at government buildings; some 30 hurt as protests grow.",
-   "cert": "REPORTED",
-   "headline": "Tear gas at Tirana protest demanding Rama quit",
-   "kicker": "TIRANA · UNREST",
-   "num": 13,
-   "region": "Europe",
-   "source": "REUTERS · AFP",
-   "strip": "30 HURT"
-  },
-  {
-   "art": "tennis",
-   "body": "A 2–1 win in Bologna makes it four in a row for the hosts; Alcaraz led Spain past Britain in the semi.",
-   "cert": "CONFIRMED",
-   "headline": "Italy beat Spain 2–1 for a fourth straight Davis Cup",
-   "kicker": "BOLOGNA · TENNIS",
-   "num": 14,
-   "region": "Europe",
-   "source": "ITF · DAVIS CUP",
-   "strip": "ITALY WIN 2–1"
-  },
-  {
-   "art": "f1",
-   "body": "Pole man Russell finishes second and Piastri third under the Lusail lights.",
-   "cert": "CONFIRMED",
-   "headline": "Antonelli wins the Qatar Grand Prix in Lusail",
-   "kicker": "LUSAIL · MOTOR RACING",
-   "num": 15,
-   "region": "Middle East",
-   "source": "FIA · FORMULA 1",
-   "strip": "WINNER: ANTONELLI"
+   "n": "5.0",
+   "label": "magnitude, Los Angeles quake"
   }
  ],
  "heroes": [
   {
-   "art": "ballot_box",
-   "body": "PP and Vox take 184 of 350 seats, past the 176 majority; the Socialists fall to 116. Sánchez concedes at 23:26.",
-   "cert": "CONFIRMED",
-   "chart": [
-    {
-     "color": "#20507e",
-     "party": "PP·UPN",
-     "pct": "134",
-     "w": 88
-    },
-    {
-     "color": "#c02718",
-     "party": "PSOE",
-     "pct": "116",
-     "w": 76
-    },
-    {
-     "color": "#3d7a37",
-     "party": "Vox",
-     "pct": "52",
-     "w": 34
-    }
-   ],
-   "chart_note": "Final count: PP 132 + UPN 2 and Vox 52 make 184; 176 = majority.",
-   "fact_strip": "350 SEATS · FINAL COUNT",
-   "headline": "Spain's right wins the snap election; Sánchez concedes",
-   "kicker": "MADRID · ELECTION",
    "num": 1,
-   "region": "Europe",
-   "source": "EL PAÍS · REUTERS",
-   "why": "The right takes power in Madrid; Sánchez concedes at 23:26."
-  },
-  {
-   "art": "tanker",
-   "body": "The Guard says two tankers exploded on mines near Khasab; one burns north of the strait. The ships are unnamed; Washington calls it a fabrication.",
-   "cert": "CLAIM",
-   "fact_strip": "TWO TANKERS — CLAIM",
-   "headline": "Iran says two more tankers struck mines off Hormuz",
-   "kicker": "STRAIT OF HORMUZ · WAR",
-   "num": 2,
-   "region": "Middle East",
-   "source": "IRGC · REUTERS",
-   "why": "Oil route shut by war; every hull a rumour until it is named."
-  },
-  {
-   "art": "taiwan",
-   "body": "The final count: KMT 11 of 22 posts, DPP 10, one independent. Chiang holds Taipei with 53.7%; the DPP flips Taichung. The referendum passes 7,434,677 to 4,557,768.",
+   "kicker": "MADRID · ELECTION",
+   "art": "arc",
    "cert": "CONFIRMED",
-   "fact_strip": "KMT 11 · DPP 10",
-   "headline": "Final count: KMT keeps Taipei, DPP doubles its map",
-   "kicker": "TAIPEI · ELECTION",
+   "headline": "Spain's right wins power; Sánchez concedes",
+   "body": "PP and Vox take 184 of 350 seats, past the 176 majority. The Socialists fall to 116; Sánchez concedes at 23:26.",
+   "why": "Why it matters: a first far-right share of power since Franco.",
+   "strip": "350 SEATS · 176 TO WIN",
+   "source": "Interior Ministry count (99%)"
+  },
+  {
+   "num": 2,
+   "kicker": "STRAIT OF HORMUZ · WAR",
+   "art": "tanker",
+   "cert": "CLAIM",
+   "headline": "Iran says mines hit two more tankers",
+   "body": "The Guard says two tankers exploded on mines near Khasab; the ships are unnamed. Some 217 ships wait east of the strait.",
+   "why": "Why it matters: every Gulf oil cargo must pass this one narrow strait.",
+   "strip": "TWO TANKERS — CLAIM",
+   "source": "IRGC · JMIC advisory"
+  },
+  {
    "num": 3,
-   "region": "East Asia",
-   "source": "CEC FINAL TALLY · TAIPEI TIMES",
-   "why": "The 'nuclear-free homeland' policy ends — a DPP best in a decade."
+   "kicker": "TAIPEI · FINAL COUNT",
+   "art": "tally",
+   "cert": "CONFIRMED",
+   "headline": "Taipei stays blue in Taiwan's final count",
+   "body": "The KMT keeps Taipei, 11 mayoralties to the DPP's 10. The referendum passes with 7,434,677 yes votes.",
+   "why": "Why it matters: Beijing restated its reunification line at once.",
+   "strip": "KMT 11 · DPP 10",
+   "source": "CEC final count"
+  }
+ ],
+ "grid": [
+  {
+   "num": 4,
+   "kicker": "BOLOGNA · TENNIS",
+   "art": "trophy",
+   "cert": "CONFIRMED",
+   "headline": "Italy win a fourth straight Davis Cup",
+   "body": "Musetti–Vavassori take the decider 6–2, 7–5; Spain beaten 2–1.",
+   "strip": "ITALY 2–1",
+   "source": "ITF · Davis Cup"
+  },
+  {
+   "num": 5,
+   "kicker": "LUSAIL · FORMULA 1",
+   "art": "f1",
+   "cert": "CONFIRMED",
+   "headline": "Antonelli wins in Qatar",
+   "body": "Debris costs Russell; Piastri third. A tenth win of the year.",
+   "strip": "ANTONELLI WINS",
+   "source": "Formula 1"
+  },
+  {
+   "num": 6,
+   "kicker": "KOHLU, PAKISTAN · ATTACK",
+   "art": "mine",
+   "cert": "REPORTED",
+   "headline": "Gunmen kill 11 coal miners",
+   "body": "Two trucks ambushed in Balochistan. Drivers freed.",
+   "strip": "11 DEAD",
+   "source": "Reuters · Dawn"
+  },
+  {
+   "num": 7,
+   "kicker": "W. KORDOFAN, SUDAN · WAR",
+   "art": "drone",
+   "cert": "REPORTED",
+   "headline": "Drone strikes kill 14 civilians",
+   "body": "Eight in a car, six at a market eatery; the army is blamed.",
+   "strip": "14 KILLED",
+   "source": "AFP · Sudan Tribune"
+  },
+  {
+   "num": 8,
+   "kicker": "CRETE, GREECE · MIGRATION",
+   "art": "boat",
+   "cert": "OFFICIAL",
+   "headline": "190 more rescued off Crete",
+   "body": "Three boats seen by Frontex drones; 2,500 on the island.",
+   "strip": "3 BOATS",
+   "source": "Reuters"
+  },
+  {
+   "num": 9,
+   "kicker": "UNITED STATES · WEATHER",
+   "art": "plane",
+   "cert": "REPORTED",
+   "headline": "Storms hit the busiest travel day",
+   "body": "5,280 flights late by 6 pm ET; 123 cancelled, holiday return.",
+   "strip": "5,280 LATE",
+   "source": "USA Today · FlightAware"
+  },
+  {
+   "num": 10,
+   "kicker": "SWITZERLAND · REFERENDUMS",
+   "art": "ballot",
+   "cert": "OFFICIAL",
+   "headline": "Swiss ease arms exports",
+   "body": "54.3% yes on a 48% turnout; fireworks curbs pass (59.8%).",
+   "strip": "54.3% YES",
+   "source": "Swissinfo"
+  },
+  {
+   "num": 11,
+   "kicker": "CAPE CANAVERAL · SPACE",
+   "art": "rocket",
+   "cert": "CONFIRMED",
+   "headline": "Cygnus XL cargo ship launched",
+   "body": "Falcon 9 lifts NG-23 to the ISS; 5 tonnes, arrives 1 Dec.",
+   "strip": "15:47 UTC",
+   "source": "NASA · Space.com"
+  },
+  {
+   "num": 12,
+   "kicker": "INNER MONGOLIA · SPACE",
+   "art": "capsule",
+   "cert": "CONFIRMED",
+   "headline": "Shenzhou-23 crew lands",
+   "body": "Down at 21:21 UTC, Hong Kong's first astronaut aboard.",
+   "strip": "21:21 UTC",
+   "source": "CGTN · Space.com"
+  },
+  {
+   "num": 13,
+   "kicker": "SYDNEY · HONOURS",
+   "art": "medal",
+   "cert": "OFFICIAL",
+   "headline": "Bondi hero gets Cross of Valour",
+   "body": "He disarmed a gunman in the 2025 attack that killed 15.",
+   "strip": "6TH EVER",
+   "source": "Reuters"
+  },
+  {
+   "num": 14,
+   "kicker": "SOUTHLAND · WILDFIRE",
+   "art": "heli",
+   "cert": "REPORTED",
+   "headline": "10 helicopters fight NZ wildfire",
+   "body": "Wind drives the Awarua blaze past 227 hectares by dusk.",
+   "strip": "227 HECTARES",
+   "source": "NZ Herald · FENZ"
+  },
+  {
+   "num": 15,
+   "kicker": "UKRAINE · WAR",
+   "art": "drones",
+   "cert": "OFFICIAL",
+   "headline": "140 drones launched; 101 downed",
+   "body": "Kyiv's count of the barrage; Moscow claims 1,017 downed.",
+   "strip": "140 / 101",
+   "source": "Ukraine Air Force"
   }
  ],
  "one_liners": [
   {
    "num": 16,
-   "place": "Krasnodar",
-   "region": "Europe",
-   "source": "Reuters",
-   "text": "Kyiv's drones hit a Russian refinery"
-  },
-  {
-   "num": 17,
-   "place": "Moscow",
-   "region": "Europe",
-   "source": "Reuters",
-   "text": "Russia claims 1,246 Ukrainian drones downed",
-   "chip": "CLAIM"
-  },
-  {
-   "num": 18,
-   "place": "Tbilisi",
-   "region": "Europe",
-   "source": "AFP",
-   "text": "two years of pro-EU protests marked"
-  },
-  {
-   "num": 19,
-   "place": "Beijing",
-   "region": "East Asia",
-   "source": "Wire reports",
-   "text": "China restates its reunification line on Taiwan"
-  },
-  {
-   "num": 20,
-   "place": "Ankara",
-   "region": "Middle East",
-   "source": "Wire reports",
-   "text": "an Iran gas deal with Turkey to 2032",
-   "chip": "CLAIM"
-  },
-  {
-   "num": 21,
-   "place": "Manila",
-   "region": "SE Asia",
-   "source": "Wire reports",
-   "text": "Filipinos warned over Russian army recruitment"
-  },
-  {
-   "num": 22,
-   "place": "Jharkhand",
-   "region": "S. & C. Asia",
-   "source": "Indian Awaaz",
-   "text": "13 pilgrims die on the Ranchi–Patna highway"
-  },
-  {
-   "num": 23,
-   "place": "Honduras",
-   "region": "Latin Am.",
-   "source": "press reports",
-   "text": "bus crash kills nine and injures 28"
-  },
-  {
-   "num": 24,
-   "place": "New Delhi",
-   "region": "S. & C. Asia",
-   "source": "NDTV",
-   "text": "307 new Lok Sabha seats in delimitation plan"
-  },
-  {
-   "num": 25,
-   "place": "São Paulo",
-   "region": "Latin Am.",
-   "source": "NYT",
-   "text": "men lured by pay were duped into fighting for Russia"
-  },
-  {
-   "num": 26,
-   "place": "London",
-   "region": "Europe",
-   "source": "UK govt",
-   "text": "net migration falls to its lowest since 1997"
-  },
-  {
-   "num": 27,
-   "place": "Paris",
-   "region": "Europe",
-   "source": "NYT",
-   "text": "officials say far-right vigilantes inflamed unrest"
-  },
-  {
-   "num": 28,
-   "place": "Wellington",
-   "region": "Oceania",
-   "source": "Wire reports",
-   "text": "coalition one seat short, courts the centrists"
-  },
-  {
-   "num": 29,
-   "place": "Ecuador",
-   "region": "Latin Am.",
-   "source": "Wire reports",
-   "text": "local elections, a 92,000-strong guard",
-   "chip": "VOTING"
-  },
-  {
-   "num": 30,
-   "place": "Nizhyn",
-   "region": "Europe",
-   "source": "AP",
-   "text": "the rescue ends — seven dead, one survivor pulled alive"
-  },
-  {
-   "num": 31,
-   "place": "Niger State",
-   "region": "Africa",
-   "source": "Wire reports",
-   "text": "bandits kill 14, burn 50 houses"
-  },
-  {
-   "num": 32,
-   "place": "Bhopal",
-   "region": "S. & C. Asia",
-   "source": "myKhel",
-   "text": "India women beat China 3–1, a fourth hockey title"
-  },
-  {
-   "num": 33,
-   "place": "London",
-   "region": "Europe",
-   "source": "UK govt",
-   "text": "pensions dept confirms a deliberate cyberattack"
-  },
-  {
-   "num": 34,
-   "place": "Twickenham",
-   "region": "Europe",
-   "source": "Sky · France 24",
-   "text": "France beat South Africa 40–34, a first Nations title"
-  },
-  {
-   "num": 35,
    "place": "London",
    "region": "Europe",
    "source": "Sky · Reuters",
    "text": "Arsenal 2–2 Man City, and a VAR row"
   },
   {
-   "num": 36,
+   "num": 17,
+   "place": "Twickenham",
+   "region": "Europe",
+   "source": "Reuters",
+   "text": "France beat S. Africa 40–34, a first Nations title"
+  },
+  {
+   "num": 18,
    "place": "Geneva",
    "region": "Europe",
-   "source": "FIDE · ChessBase",
+   "source": "FIDE · Chess.com",
    "text": "Sindarov beats Gukesh in game 5, leads 3–2"
   },
   {
-   "num": 37,
+   "num": 19,
    "place": "Vienna",
    "region": "Europe",
    "source": "Yahoo · WaPo",
-   "text": "OPEC+ holds output; the 2027 quotas wait until June"
+   "text": "OPEC+ holds output; 2027 quotas wait to June"
   },
   {
-   "num": 38,
+   "num": 20,
    "place": "Riyadh",
    "region": "Middle East",
    "source": "Reuters",
-   "text": "Pakistan confirms its troops are sent to Saudi Arabia"
+   "text": "Pakistan confirms troops sent to Saudi"
   },
   {
-   "num": 39,
-   "place": "Baghdad",
-   "region": "Middle East",
-   "source": "Press TV",
-   "text": "a court gives life to seven French IS members"
-  },
-  {
-   "num": 40,
+   "num": 21,
    "place": "Astana",
    "region": "S. & C. Asia",
    "source": "Kazinform",
-   "text": "a snap local-council vote, turnout 58.55%"
+   "text": "a snap council vote, turnout 58.55%"
   },
   {
-   "num": 41,
-   "place": "Myanmar",
-   "region": "S. & C. Asia",
-   "source": "Xinhua",
-   "text": "a bus plunges into a ravine; 22 dead"
-  },
-  {
-   "num": 42,
-   "place": "Kinshasa",
-   "region": "Africa",
-   "source": "Reuters · AFP",
-   "text": "Ebola cases in Congo pass 6,000"
-  },
-  {
-   "num": 43,
-   "place": "Brazil",
-   "region": "Latin Am.",
-   "source": "Reuters",
-   "text": "Innospace's test rocket reaches 28.6 km"
-  },
-  {
-   "num": 44,
+   "num": 22,
    "place": "Vatican",
    "region": "Europe",
    "source": "Vatican News",
-   "text": "Pope Leo XIV opens Advent, urges peace steps"
+   "text": "Pope Leo XIV opens Advent, urges peace"
+  },
+  {
+   "num": 23,
+   "place": "Jerusalem",
+   "region": "Middle East",
+   "source": "Reuters",
+   "text": "Netanyahu–Eisenkot talks end, no deal"
+  },
+  {
+   "num": 24,
+   "place": "Jerusalem",
+   "region": "Middle East",
+   "source": "Reuters · F24",
+   "text": "Israel seeks its first death penalty"
+  },
+  {
+   "num": 25,
+   "place": "Baghdad",
+   "region": "Middle East",
+   "source": "Press TV",
+   "text": "life terms for seven French IS members"
+  },
+  {
+   "num": 26,
+   "place": "Myanmar",
+   "region": "S. & C. Asia",
+   "source": "Xinhua",
+   "text": "a bus falls into a ravine; 22 dead"
+  },
+  {
+   "num": 27,
+   "place": "Kinshasa",
+   "region": "Africa",
+   "source": "Reuters",
+   "text": "Ebola deaths top 6,000 in DR Congo"
+  },
+  {
+   "num": 28,
+   "place": "Brazil",
+   "region": "Latin Am.",
+   "source": "Yonhap",
+   "text": "an Innospace test rocket reaches 28.6 km"
+  },
+  {
+   "num": 29,
+   "place": "Manila",
+   "region": "SE Asia",
+   "source": "Japan Times",
+   "text": "seeks 30 citizens lured into Russia's army"
+  },
+  {
+   "num": 30,
+   "place": "Moscow",
+   "region": "Europe",
+   "source": "Sobyanin",
+   "text": "the mayor says 542 drones flew at the region",
+   "chip": "CLAIM"
+  },
+  {
+   "num": 31,
+   "place": "London",
+   "region": "Europe",
+   "source": "The Times",
+   "text": "the benefits portal is still down after a cyberattack"
+  },
+  {
+   "num": 32,
+   "place": "Stockholm",
+   "region": "Europe",
+   "source": "France 24",
+   "text": "Kristersson is set for a second term"
+  },
+  {
+   "num": 33,
+   "place": "Moldova",
+   "region": "Europe",
+   "source": "Reuters",
+   "text": "a pro-Russian region elects an EU backer"
+  },
+  {
+   "num": 34,
+   "place": "Tehran",
+   "region": "Middle East",
+   "source": "The Hindu",
+   "text": "Khamenei orders a spy agency overhaul"
+  },
+  {
+   "num": 35,
+   "place": "Dhaka",
+   "region": "S. & C. Asia",
+   "source": "Hindu · New Age",
+   "text": "two die in lockdown clashes; an ex-minister held"
+  },
+  {
+   "num": 36,
+   "place": "Gaza",
+   "region": "Middle East",
+   "source": "Reuters",
+   "text": "the cabinet backs a pilot stability force"
+  },
+  {
+   "num": 37,
+   "place": "Tehran",
+   "region": "Middle East",
+   "source": "Bonbast",
+   "text": "the rial hits a record 3 million per dollar"
+  },
+  {
+   "num": 38,
+   "place": "Yerevan",
+   "region": "S. & C. Asia",
+   "source": "AnewZ",
+   "text": "Pashinyan: the opposition is the last bar to peace"
+  },
+  {
+   "num": 39,
+   "place": "Incheon",
+   "region": "East Asia",
+   "source": "Yonhap",
+   "text": "a tugboat and a fishing boat collide"
+  },
+  {
+   "num": 40,
+   "place": "Seoul",
+   "region": "East Asia",
+   "source": "Yonhap",
+   "text": "Lee says a Kim trip to China is possible"
+  },
+  {
+   "num": 41,
+   "place": "Ecuador",
+   "region": "Latin Am.",
+   "source": "FM Mundo",
+   "text": "local elections; turnout tops 80%",
+   "chip": "VOTING"
+  },
+  {
+   "num": 42,
+   "place": "Costa Rica",
+   "region": "Latin Am.",
+   "source": "Tico Times",
+   "text": "a court IT outage slows airport exits"
+  },
+  {
+   "num": 43,
+   "place": "Santarém",
+   "region": "Latin Am.",
+   "source": "Rio Times",
+   "text": "a smoke health emergency is declared"
+  },
+  {
+   "num": 44,
+   "place": "England",
+   "region": "Europe",
+   "source": "Eastern Tribunal",
+   "text": "England win by 7 runs, take the T20 series 3–1"
   },
   {
    "num": 45,
-   "place": "Taiyuan",
-   "region": "East Asia",
-   "source": "Xinhua",
-   "text": "a Long March-6C orbits four satellites"
+   "place": "Valencia",
+   "region": "Europe",
+   "source": "Reuters",
+   "text": "MotoGP: R. Fernandez wins; Marquez bows out"
   },
   {
    "num": 46,
-   "place": "Southland",
-   "region": "Oceania",
-   "source": "NZ Herald · FENZ",
-   "text": "ten helicopters fight the Awarua wetland blaze"
+   "place": "Liverpool",
+   "region": "Europe",
+   "source": "AP",
+   "text": "Everton 1–1 Liverpool"
   },
   {
    "num": 47,
-   "place": "Cape Canaveral",
-   "region": "N. America",
-   "source": "NASA",
-   "text": "Cygnus XL lifts 11,000 lb of cargo to the ISS"
+   "place": "Barcelona",
+   "region": "Europe",
+   "source": "AP",
+   "text": "Deportivo 1–5 Barcelona"
   },
   {
    "num": 48,
-   "place": "Kyiv",
+   "place": "Dortmund",
    "region": "Europe",
-   "source": "Wire reports",
-   "text": "Zelensky offers a front-line ceasefire"
+   "source": "AP",
+   "text": "Dortmund 1–2 Leverkusen; Como 3–0 Juventus"
   },
   {
    "num": 49,
-   "place": "Inner Mongolia",
-   "region": "East Asia",
-   "source": "Xinhua · CGTN",
-   "text": "the Shenzhou-23 crew lands at 21:21"
+   "place": "Tirana",
+   "region": "Europe",
+   "source": "Reuters",
+   "text": "a 2nd day of clashes; 12 hurt, 20 held"
   },
   {
    "num": 50,
-   "place": "Sydney",
-   "region": "Oceania",
-   "source": "Guardian · Reuters",
-   "text": "Bondi hero Ahmed al-Ahmed receives the Cross of Valour"
-  }
- ],
- "pins": [
-  {
-   "lat": 40.4,
-   "lon": -3.7,
-   "num": 1
-  },
-  {
-   "lat": 26.6,
-   "lon": 56.3,
-   "num": 2
-  },
-  {
-   "lat": 23.7,
-   "lon": 121.0,
-   "num": 3
-  },
-  {
-   "lat": -37.8,
-   "lon": 145.0,
-   "num": 4
-  },
-  {
-   "lat": 31.8,
-   "lon": 35.2,
-   "num": 5
-  },
-  {
-   "lat": 34.9,
-   "lon": 71.3,
-   "num": 6
-  },
-  {
-   "lat": 21.9,
-   "lon": 96.0,
-   "num": 7
-  },
-  {
-   "lat": 31.5,
-   "lon": 34.3,
-   "num": 8
-  },
-  {
-   "lat": 24.6,
-   "lon": 46.7,
-   "num": 9
-  },
-  {
-   "lat": 50.4,
-   "lon": 30.5,
-   "num": 10
-  },
-  {
-   "lat": 34.0,
-   "lon": -118.2,
-   "num": 11
-  },
-  {
-   "lat": 46.9,
-   "lon": 7.4,
-   "num": 12
-  },
-  {
-   "lat": 41.3,
-   "lon": 19.8,
-   "num": 13
-  },
-  {
-   "lat": 44.5,
-   "lon": 11.3,
-   "num": 14
-  },
-  {
-   "lat": 25.5,
-   "lon": 51.5,
-   "num": 15
-  }
- ],
- "stats": [
-  {
-   "label": "Spaniards vote today",
-   "n": "38.7M"
-  },
-  {
-   "label": "yes votes, Taiwan referendum",
-   "n": "7,434,677"
-  },
-  {
-   "label": "seats in Spain; a majority",
-   "n": "350 · 176"
-  },
-  {
-   "label": "drones over Ukraine",
-   "n": "162"
-  },
-  {
-   "label": "killed at the Myanmar wedding",
-   "n": "21"
-  },
-  {
-   "label": "magnitude, Los Angeles quake",
-   "n": "5.0"
+   "place": "Guinea",
+   "region": "Africa",
+   "source": "AGP",
+   "text": "the first regional councils are elected"
   }
  ],
  "timeline": [
   {
-   "t": "00:30",
-   "what": "Taiwan final count in"
+   "t": 2.1,
+   "what": "LA quake"
   },
   {
-   "t": "02:06",
-   "what": "LA quake M5.0"
+   "t": 8.0,
+   "what": "Spain opens"
   },
   {
-   "t": "06:00",
-   "what": "MSF funerals, Gaza"
+   "t": 11.0,
+   "what": "Swiss close"
   },
   {
-   "t": "08:00",
-   "what": "Spain's polls open"
+   "t": 14.0,
+   "what": "Davis Cup"
   },
   {
-   "t": "14:00",
-   "what": "Davis Cup final"
+   "t": 15.8,
+   "what": "Cygnus off"
   },
   {
-   "t": "19:00",
-   "what": "Spain's polls close"
+   "t": 21.4,
+   "what": "Shenzhou in"
   },
   {
-   "t": "23:26",
+   "t": 23.4,
    "what": "Sánchez concedes"
   }
- ]
+ ],
+ "date_check": {
+  "in": "Every story happened, or was first reported, on Sunday 29 November 2026 (UTC), with that night's results.",
+  "out": "Saturday's results (Palmeiras' Libertadores win, Alavés 2–1 Real Madrid); Duterte's ICC trial (Mon 30).",
+  "method": "Every story names its outlets; each figure reads the same wherever it appears. Scenes are drawings, not photographs."
+ }
 }

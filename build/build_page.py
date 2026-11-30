@@ -1,328 +1,184 @@
-"""Assemble page.html for the one-day news image from stories.json + art.py.
-
-Counts on the page (stories, regions) are computed from the data itself,
-so the masthead can never contradict the content. The world map is a
-dot-matrix generated from assets/world.geo.json by point-in-polygon
-sampling, with numbered pins for the pictured stories.
-"""
-
-import json
-import os
+# SV page builder — written from zero for the SUPER VERSION.
+import json, math, os
+import art as art2
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+REGIONS = {1: "Europe", 2: "Middle East", 3: "East Asia", 4: "Europe", 5: "Middle East",
+           6: "S. & C. Asia", 7: "Africa", 8: "Europe", 9: "N. America", 10: "Europe",
+           11: "N. America", 12: "East Asia", 13: "Oceania", 14: "Oceania", 15: "Europe"}
+PINS = [(40.4, -3.7, 1), (26.6, 56.3, 2), (25.0, 121.5, 3), (44.5, 11.3, 4), (25.5, 51.5, 5),
+        (29.9, 69.6, 6), (12.0, 28.2, 7), (35.2, 24.9, 8), (39.0, -98.0, 9), (46.9, 7.4, 10),
+        (28.5, -80.6, 11), (42.0, 113.0, 12), (-33.9, 151.2, 13), (-46.0, 168.0, 14), (50.4, 30.5, 15)]
 
-import art  # noqa: E402
+CONTINENTS = [
+ [(-168,66),(-140,70),(-120,71),(-100,69),(-88,68),(-82,62),(-78,58),(-70,46),(-74,40),(-79,33),(-81,26),(-85,30),(-90,21),(-97,16),(-92,15),(-86,13),(-83,9),(-92,15),(-104,20),(-113,28),(-122,37),(-124,47),(-133,57),(-155,60),(-166,60)],
+ [(-79,9),(-71,12),(-63,10),(-54,5),(-50,0),(-44,-3),(-35,-8),(-39,-14),(-40,-22),(-48,-27),(-53,-34),(-58,-39),(-63,-42),(-66,-47),(-68,-52),(-70,-54),(-72,-50),(-74,-40),(-73,-32),(-70,-21),(-75,-15),(-79,-8),(-81,-4),(-79,1),(-77,5)],
+ [(-10,36),(-9,44),(-2,49),(-4,50),(1,52),(6,54),(8,56),(6,58),(10,59),(18,56),(21,55),(24,58),(20,61),(24,66),(17,69),(26,71),(41,68),(46,65),(42,60),(33,55),(29,50),(27,45),(31,47),(23,40),(19,40),(16,38),(12,39),(9,37),(3,37),(-2,37),(-6,36)],
+ [(-6,35),(1,36),(10,37),(12,34),(20,32),(29,31),(33,30),(36,27),(39,21),(41,15),(44,12),(49,11),(51,12),(47,4),(41,-3),(40,-11),(39,-19),(36,-23),(33,-28),(27,-34),(19,-35),(16,-31),(14,-24),(13,-16),(12,-9),(13,-4),(9,0),(9,4),(-8,5),(-13,8),(-17,15),(-16,21),(-15,26),(-12,29),(-9,32)],
+ [(30,46),(40,48),(48,50),(55,51),(60,55),(68,58),(75,62),(85,66),(95,70),(105,72),(115,73),(125,72),(135,71),(145,70),(155,69),(165,68),(176,66),(179,64),(170,62),(160,58),(157,51),(150,45),(142,43),(141,39),(136,35),(130,33),(127,37),(122,38),(121,32),(121,26),(116,23),(109,20),(108,14),(106,9),(103,7),(100,12),(98,16),(94,17),(90,22),(87,21),(81,15),(78,8),(76,10),(73,19),(67,25),(61,25),(56,26),(52,27),(50,29),(48,29),(49,24),(53,17),(55,17),(58,20),(59,22),(55,25),(51,28),(48,30),(44,29),(42,31),(40,36),(36,36),(33,36),(30,36),(27,37),(30,41),(33,42)],
+ [(95,6),(100,8),(105,4),(110,2),(115,-1),(120,-3),(125,-4),(131,-3),(136,-2),(141,-3),(141,-7),(136,-8),(130,-9),(124,-10),(119,-10),(113,-8),(107,-7),(101,-5),(96,-1)],
+ [(113,-22),(114,-29),(116,-34),(119,-35),(125,-33),(130,-32),(133,-33),(136,-35),(139,-37),(141,-38),(146,-39),(150,-37),(153,-32),(153,-26),(150,-23),(146,-19),(143,-15),(142,-11),(138,-12),(136,-15),(135,-12),(132,-11),(129,-13),(126,-14),(122,-17),(118,-20)],
+]
 
-CERT_COLORS = {
-    "CONFIRMED": "#1e7d46",
-    "REPORTED": "#dd7f1a",
-    "CLAIM": "#b3231b",
-    "OFFICIAL": "#20507e",
-    "VOTING": "#5b4a9e",
-}
-
-REGION_COLORS = {
-    "Europe": "#20507e",
-    "Middle East": "#d97a16",
-    "East Asia": "#b3231b",
-    "S. & C. Asia": "#1f8a8a",
-    "SE Asia": "#3d9e4d",
-    "N. America": "#10263e",
-    "Latin Am.": "#57a639",
-    "Africa": "#c78f0a",
-    "Oceania": "#3f7fbf",
-}
-
-
-def esc(t):
-    return (
-        t.replace("&", "&amp;")
-        .replace("<", "&lt;")
-        .replace(">", "&gt;")
-    )
-
-
-# ---------------------------------------------------------------- world map
-
-
-def _ring_contains(ring, x, y):
+def _inside(x, y, poly):
     inside = False
-    n = len(ring)
+    n = len(poly)
     for i in range(n):
-        x1, y1 = ring[i][0], ring[i][1]
-        x2, y2 = ring[(i + 1) % n][0], ring[(i + 1) % n][1]
+        x1, y1 = poly[i]
+        x2, y2 = poly[(i + 1) % n]
         if (y1 > y) != (y2 > y):
             xin = (x2 - x1) * (y - y1) / (y2 - y1) + x1
             if x < xin:
                 inside = not inside
     return inside
 
-
-def _land_polys(geo):
-    polys = []
-    for feat in geo.get("features", []):
-        geom = feat.get("geometry") or {}
-        if geom.get("type") == "Polygon":
-            polys.append(geom["coordinates"])
-        elif geom.get("type") == "MultiPolygon":
-            polys.extend(geom["coordinates"])
-    return polys
-
-
-def _is_land(polys, lon, lat):
-    for poly in polys:
-        inside = False
-        for ring in poly:
-            if _ring_contains(ring, lon, lat):
-                inside = not inside
-        if inside:
-            return True
-    return False
-
-
-def world_map_svg(pins, w=238, h=104):
-    with open(os.path.join(HERE, "assets", "world.geo.json")) as f:
-        geo = json.load(f)
-    polys = _land_polys(geo)
-    lon0, lon1 = -168.0, 182.0
-    lat0, lat1 = 80.0, -58.0
-    cols, rows = 59, 24
+def world_map(w, h):
+    cols, rows = 78, 30
     dots = []
     for r in range(rows):
-        lat = lat0 + (lat1 - lat0) * r / (rows - 1)
+        lat = 82 - r * (140 / (rows - 1))
         for c in range(cols):
-            lon = lon0 + (lon1 - lon0) * c / (cols - 1)
-            if _is_land(polys, lon, lat):
-                x = (lon - lon0) / (lon1 - lon0) * w
-                y = (lat0 - lat) / (lat0 - lat1) * h
-                dots.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="1.55" fill="#b3a888"/>')
-    pin_svg = []
-    for p in pins:
-        x = (p["lon"] - lon0) / (lon1 - lon0) * w
-        y = (lat0 - p["lat"]) / (lat0 - lat1) * h
-        pin_svg.append(
-            f'<circle cx="{x:.1f}" cy="{y:.1f}" r="5.6" fill="#b3231b"/>'
-            f'<text x="{x:.1f}" y="{y + 2.6:.1f}" text-anchor="middle" '
-            f'font-family="Noto Sans" font-size="7" font-weight="700" fill="#fff">{p["num"]}</text>'
-        )
-    return (
-        f'<svg viewBox="0 0 {w} {h}" xmlns="http://www.w3.org/2000/svg">'
-        + "".join(dots)
-        + "".join(pin_svg)
-        + "</svg>"
-    )
+            lon = -172 + c * (352 / (cols - 1))
+            if any(_inside(lon, lat, p) for p in CONTINENTS):
+                x = (c + 0.5) * w / cols
+                y = (r + 0.5) * h / rows
+                dots.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="1.55" fill="#b9c6d4"/>')
+    pins = []
+    for lat, lon, num in PINS:
+        x = (lon + 172) / 352 * w
+        y = (82 - lat) / 140 * h
+        pins.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="6.4" fill="#b3231b"/>'
+                    f'<text x="{x:.1f}" y="{y + 3.0:.1f}" font-family="sans-serif" font-size="7.6" font-weight="800" fill="#fff" text-anchor="middle">{num}</text>')
+    return f'<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" preserveAspectRatio="xMidYMid meet">{"".join(dots)}{"".join(pins)}</svg>'
 
-
-# ---------------------------------------------------------------- cards
-
-
-def cert_chip(cert):
-    return f'<span class="cert" style="background:{CERT_COLORS[cert]}">{cert}</span>'
-
-
-def hero_card(st):
-    chart = ""
-    if "chart" in st:
-        rows = "".join(
-            f'<div class="chart-row"><span class="chart-party">{esc(r["party"])}</span>'
-            f'<span class="chart-bar" style="width:{r["w"]}px;background:{r["color"]}"></span>'
-            f'<span class="chart-pct">{esc(r["pct"])}</span></div>'
-            for r in st["chart"]
-        )
-        chart = f'<div class="chart">{rows}</div>'
-    return f"""
-    <article class="hero">
-      <div class="hero-art">{art.scene(st['art'])}
-        <div class="badge">{st['num']}</div>
-        <div class="fact-strip">{esc(st['fact_strip'])}</div>
-      </div>
-      <div class="hero-body">
-        <div class="kicker-row"><span class="kicker">{esc(st['kicker'])}</span>{cert_chip(st['cert'])}</div>
-        <h2>{esc(st['headline'])}</h2>
-        <p class="body">{esc(st['body'])}</p>
-        {chart}
-        <p class="why"><b>WHY IT MATTERS</b> {esc(st['why'])}</p>
-        <div class="source">{esc(st['source'])}</div>
-      </div>
-    </article>"""
-
-
-def grid_card(st):
-    return f"""
-    <article class="card">
-      <div class="band"><span class="badge-sm">{st['num']}</span><span class="band-text">{esc(st['strip'])}</span></div>
-      <div class="card-art">{art.scene(st['art'])}</div>
-      <div class="card-body">
-        <div class="kicker-row"><span class="kicker">{esc(st['kicker'])}</span>{cert_chip(st['cert'])}</div>
-        <h3>{esc(st['headline'])}</h3>
-        <p class="body">{esc(st['body'])}</p>
-        <div class="source">{esc(st['source'])}</div>
-      </div>
-    </article>"""
-
-
-def one_liner(st):
-    chip = ""
-    if "chip" in st:
-        chip = f' <span class="cert cert-xs" style="background:{CERT_COLORS[st["chip"]]}">{st["chip"]}</span>'
-    return (
-        f'<div class="liner"><span class="liner-num">{st["num"]}</span> '
-        f'<b>{esc(st["place"])}</b>: {esc(st["text"])} '
-        f'<span class="liner-src">({esc(st["source"])})</span>{chip}</div>'
-    )
-
-
-# ---------------------------------------------------------------- page
+def ruler_timeline(events, w):
+    y_mid, H = 24, 52
+    parts = [f'<line x1="6" y1="{y_mid}" x2="{w - 6}" y2="{y_mid}" stroke="#16324f" stroke-width="1.6"/>']
+    for hr in range(0, 25, 2):
+        x = 6 + (w - 12) * hr / 24
+        parts.append(f'<line x1="{x:.1f}" y1="{y_mid - 3.4}" x2="{x:.1f}" y2="{y_mid + 3.4}" stroke="#16324f" stroke-width="1"/>')
+        parts.append(f'<text x="{x:.1f}" y="{y_mid + 13}" font-family="sans-serif" font-size="6.4" fill="#5c5340" text-anchor="middle">{hr:02d}</text>')
+    for i, ev in enumerate(events):
+        x = 6 + (w - 12) * ev["t"] / 24
+        above = i % 2 == 0
+        yy = y_mid - 8 if above else y_mid + 21
+        parts.append(f'<circle cx="{x:.1f}" cy="{y_mid}" r="2.6" fill="#b3231b"/>')
+        anchor = 'end' if x > w - 42 else ('start' if x < 42 else 'middle')
+        parts.append(f'<text x="{x:.1f}" y="{yy}" font-family="sans-serif" font-size="6.4" font-weight="700" fill="#22303c" text-anchor="{anchor}">{ev["what"]}</text>')
+    return f'<svg width="{w}" height="{H}" viewBox="0 0 {w} {H}" preserveAspectRatio="xMidYMid meet">{"".join(parts)}</svg>'
 
 CSS = """
-@page { size: 1024px 1024px; margin: 0; }
+@page { size: 768pt 768pt; margin: 0; }
 * { margin: 0; padding: 0; box-sizing: border-box; }
-body { width: 1024px; height: 1024px; padding: 8px 12px 5px; background: #f6efdd;
-  font-family: "Noto Sans", sans-serif; color: #2b2b26; overflow: hidden; }
-.masthead { display: flex; justify-content: space-between; font-size: 10px; font-weight: 700;
-  letter-spacing: 1.6px; color: #16324f; padding-bottom: 2px; border-bottom: 2.6px solid #16324f; }
-h1 { font-family: "Noto Serif", serif; font-weight: 900; font-size: 37.5px; color: #16324f;
-  line-height: 1.0; margin-top: 1px; }
-h1 .day-num { color: #b3231b; }
-.deck { font-family: "Noto Serif", serif; font-style: italic; font-weight: 700; font-size: 14.4px;
-  color: #b3231b; margin: 2px 0 3px; white-space: nowrap; }
-.stats { display: flex; border-top: 1.4px solid #c4b493; border-bottom: 1.4px solid #c4b493; padding: 1px 0 1.5px; }
+body { width: 1024px; height: 1024px; overflow: hidden; background: #f6efdb; color: #22303c;
+  font-family: "DejaVu Sans", sans-serif; padding: 9px 20px 4px; }
+.mast { display: flex; justify-content: space-between; font-size: 9.6px; font-weight: 800; letter-spacing: 1.5px; color: #16324f; border-bottom: 2.6px solid #16324f; padding-bottom: 3px; }
+h1 { font-family: "DejaVu Serif", serif; font-weight: 900; font-size: 45px; color: #16324f; line-height: 1.0; margin-top: 2px; }
+.deck { font-family: "DejaVu Serif", serif; font-style: italic; font-size: 13.5px; color: #b3231b; margin-top: 2px; }
+.stats { display: flex; border-top: 1.5px solid #c4b493; border-bottom: 1.5px solid #c4b493; margin-top: 5px; padding: 2px 0 3px; }
 .stat { flex: 1; text-align: center; }
-.stat + .stat { border-left: 1px solid #ddd0ae; }
-.stat b { display: block; font-family: "Noto Serif", serif; font-weight: 800; font-size: 20px; color: #16324f; }
-.stat span { font-size: 8px; letter-spacing: 0.4px; color: #7a6f57; text-transform: uppercase; white-space: nowrap; }
-.chips { display: flex; gap: 4px; margin-top: 2.5px; }
-.chip { flex: 1; text-align: center; color: #fff; font-size: 9.6px; font-weight: 700;
-  letter-spacing: 0.6px; padding: 1.5px 0; border-radius: 2px; }
-.timeline { display: flex; gap: 9px; background: #14181d; color: #f2ead2; margin-top: 3px;
-  padding: 1.5px 9px; font-size: 10px; white-space: nowrap; overflow: hidden; }
-.timeline b { color: #fff; letter-spacing: 0.8px; }
-.timeline .t { color: #e8a812; font-weight: 700; }
-.heroes { display: flex; gap: 9px; margin-top: 3px; }
-.hero { flex: 1; border: 1.2px solid #b9a888; background: #fbf7ec; }
-.hero-art { position: relative; height: 54px; }
+.stat b { font-family: "DejaVu Serif", serif; font-size: 19px; color: #16324f; display: block; line-height: 1.02; }
+.stat span { font-size: 7.3px; color: #5c5340; }
+.chips { display: flex; gap: 4px; margin-top: 3px; }
+.chip { background: #16324f; color: #f6efdb; font-size: 7.9px; font-weight: 700; padding: 1.6px 6px; border-radius: 2px; }
+.chip b { color: #f2c14e; }
+.heroes { display: flex; gap: 10px; margin-top: 6px; }
+.hero { flex: 1; border-top: 3.2px solid #16324f; }
+.hero-art { position: relative; height: 88px; margin-top: 4px; }
 .hero-art svg { width: 100%; height: 100%; display: block; }
-.badge { position: absolute; top: 5px; left: 5px; width: 21px; height: 21px; border-radius: 50%;
-  background: #b3231b; color: #fff; font-weight: 800; font-size: 12.5px; text-align: center; line-height: 21px; }
-.fact-strip { position: absolute; left: 0; right: 0; bottom: 0; background: rgba(16,38,62,0.92);
-  color: #fff; text-align: center; font-weight: 800; font-size: 11.5px; letter-spacing: 1.2px; padding: 3px 0; }
-.hero-body { padding: 3px 8px 4px; }
-.hero .body { font-size: 9.2px; line-height: 1.24; }
-.kicker-row { display: flex; justify-content: space-between; align-items: center; }
-.kicker { font-size: 9.3px; font-weight: 700; letter-spacing: 1.1px; color: #20507e; }
-.cert { color: #fff; font-size: 7.8px; font-weight: 800; letter-spacing: 0.7px; padding: 1.6px 5px; border-radius: 2px; }
-.cert-xs { font-size: 6.8px; padding: 0.8px 3.5px; }
-.hero h2 { font-family: "Noto Serif", serif; font-weight: 800; font-size: 15.4px; line-height: 1.12; color: #16324f; margin: 2.5px 0 3.5px; }
-.body { font-size: 10.2px; line-height: 1.3; color: #33322b; }
-.why { font-size: 9.1px; line-height: 1.26; margin-top: 3px; color: #33322b; }
-.why b { color: #b3231b; font-size: 8.6px; letter-spacing: 0.5px; }
-.source { font-size: 8.3px; letter-spacing: 1px; color: #7a6f57; margin-top: 4.5px; font-weight: 600; }
-.chart { margin-top: 4px; }
-.chart-row { display: flex; align-items: center; gap: 5px; margin-top: 2px; }
-.chart-party { font-size: 8.4px; font-weight: 700; width: 30px; color: #16324f; }
-.chart-bar { height: 5px; display: inline-block; }
-.chart-pct { font-size: 8.4px; font-weight: 700; color: #33322b; }
-.chart-note { font-size: 8.8px; font-style: italic; color: #7a6f57; margin-top: 3px; }
-.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 3px; }
-.card { border: 1.2px solid #b9a888; background: #fbf7ec; overflow: hidden; }
-.band { display: flex; align-items: center; background: #16324f; height: 14.5px; padding: 0 6px 0 3px; }
-.badge-sm { min-width: 15.5px; height: 15.5px; border-radius: 50%; background: #b3231b; color: #fff;
-  font-weight: 800; font-size: 9.5px; text-align: center; line-height: 15.5px; margin-right: 5px; padding: 0 2px; }
-.band-text { color: #fff; font-size: 9px; font-weight: 800; letter-spacing: 0.9px; }
-.card-art { height: 14px; }
+.num { position: absolute; top: -7px; left: -4px; background: #b3231b; color: #fff; font-weight: 800; font-size: 12px; width: 21px; height: 21px; border-radius: 50%; text-align: center; line-height: 21px; }
+.strip { position: absolute; bottom: 0; left: 0; background: #16324f; color: #f2c14e; font-size: 8.6px; font-weight: 800; padding: 2.2px 7px; letter-spacing: 0.6px; }
+.kicker { font-size: 8.4px; font-weight: 800; letter-spacing: 1px; color: #b3231b; margin-top: 4px; }
+.cert { float: right; font-size: 7.2px; font-weight: 800; color: #20507e; border: 1.2px solid #20507e; padding: 0.4px 4px; border-radius: 2px; }
+.hero h2 { font-family: "DejaVu Serif", serif; font-size: 15.8px; line-height: 1.12; color: #16324f; margin-top: 2px; }
+.hero p { font-size: 9.1px; line-height: 1.28; margin-top: 2px; }
+.why { font-size: 8.4px; font-style: italic; color: #5c5340; margin-top: 2px; line-height: 1.24; }
+.src { font-size: 7.2px; color: #8a7c5c; margin-top: 1px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px 10px; margin-top: 4px; }
+.card { border-top: 2.4px solid #16324f; }
+.card-art { position: relative; height: 18px; margin-top: 3px; }
 .card-art svg { width: 100%; height: 100%; display: block; }
-.card-body { padding: 1.5px 6.5px 1.5px; }
-.card h3 { font-family: "Noto Serif", serif; font-weight: 800; font-size: 11.3px; line-height: 1.12; color: #16324f; margin: 2px 0 2.5px; }
-.card .body { font-size: 8.0px; line-height: 1.15; }
-.card .source { font-size: 7.6px; margin-top: 3px; }
-.bottom { display: flex; gap: 10px; margin-top: 2px; }
-.liners { flex: 1; }
-.liners-head { display: flex; justify-content: space-between; align-items: baseline;
-  border-bottom: 1.4px solid #16324f; padding-bottom: 1.5px; }
-.liners-head b { font-size: 11px; letter-spacing: 0.7px; color: #16324f; }
-.liners-head span { font-size: 8.6px; color: #7a6f57; font-style: italic; }
-.liners-cols { columns: 3; column-gap: 14px; margin-top: 2px; }
-.liner { font-size: 7.9px; line-height: 1.10; margin-bottom: 0px; break-inside: avoid; }
-.liner-num { color: #b3231b; font-weight: 800; }
-.liner-src { color: #7a6f57; }
-.mapbox { width: 252px; border: 1.2px solid #b9a888; background: #fbf7ec; padding: 5px 7px 4px; }
-.mapbox-head { display: flex; justify-content: space-between; align-items: baseline; }
-.mapbox-head b { font-size: 10.5px; letter-spacing: 0.8px; color: #16324f; }
-.mapbox-head span { font-size: 8.2px; color: #7a6f57; }
-.mapbox svg { width: 100%; display: block; margin-top: 2px; }
-.datecheck { display: flex; gap: 9px; border: 1.8px solid #b3231b; margin-top: 2px; padding: 3px 9px 3.5px; background: #fdf3e3; }
-.datecheck .dc-label { color: #b3231b; font-weight: 800; font-size: 11px; letter-spacing: 0.6px; line-height: 1.15; }
-.datecheck p { font-size: 8.4px; line-height: 1.24; color: #3a372e; }
+.card .num { width: 16px; height: 16px; font-size: 9.5px; line-height: 16px; top: -5px; }
+.card .strip { font-size: 7.4px; padding: 1.6px 5px; }
+.card h3 { font-family: "DejaVu Serif", serif; font-size: 11.8px; line-height: 1.14; color: #16324f; margin-top: 2px; }
+.card p { font-size: 8.4px; line-height: 1.24; margin-top: 1px; }
+.card .kicker { font-size: 7.6px; margin-top: 3px; }
+.bottom { display: flex; gap: 14px; margin-top: 5px; }
+.liners { flex: 2.35; }
+.liners h4, .rail h4 { font-size: 10px; font-weight: 800; letter-spacing: 1.1px; color: #16324f; border-bottom: 1.6px solid #16324f; padding-bottom: 2px; }
+.liners h4 span { color: #b3231b; }
+.cols { display: flex; gap: 16px; margin-top: 3px; }
+.col { flex: 1; }
+.liner { font-size: 7.6px; line-height: 1.12; margin-bottom: 0.6px; break-inside: avoid; }
+.liner b { color: #b3231b; }
+.liner .pl { font-weight: 800; color: #16324f; }
+.liner .so { color: #8a7c5c; }
+.lchip { background: #b3231b; color: #fff; font-size: 6px; font-weight: 800; padding: 0.4px 3px; border-radius: 2px; }
+.rail { flex: 1; }
+.rail .mapbox { margin-top: 3px; }
+.rail .tl { margin-top: 2px; }
+.datecheck { display: flex; gap: 10px; border: 2px solid #b3231b; background: #fdf3e3; margin-top: 4px; padding: 2px 10px 3px; }
+.datecheck .lab { font-family: "DejaVu Serif", serif; font-weight: 900; font-size: 11px; color: #b3231b; line-height: 1.1; }
+.datecheck table { font-size: 7.8px; line-height: 1.12; border-collapse: collapse; }
+.datecheck td { padding: 0.4px 0; vertical-align: top; }
+.datecheck td.k { font-weight: 800; color: #b3231b; white-space: nowrap; padding-right: 8px; }
+.foot { display: flex; justify-content: space-between; font-size: 7.2px; color: #8a7c5c; margin-top: 1px; }
 """
 
-
 def build():
-    with open(os.path.join(HERE, "stories.json")) as f:
-        data = json.load(f)
-
-    all_stories = data["heroes"] + data["grid"] + data["one_liners"]
-    total = len(all_stories)
-    regions = {}
-    for st in all_stories:
-        regions[st["region"]] = regions.get(st["region"], 0) + 1
-    region_order = [
-        "Europe", "Middle East", "East Asia", "S. & C. Asia", "SE Asia",
-        "N. America", "Latin Am.", "Africa", "Oceania",
-    ]
-    chips = "".join(
-        f'<div class="chip" style="background:{REGION_COLORS[r]}">{r.upper()} {regions[r]}</div>'
-        for r in region_order
-        if r in regions
-    )
-    stats = "".join(
-        f'<div class="stat"><b>{esc(s["n"])}</b><span>{esc(s["label"])}</span></div>'
-        for s in data["stats"]
-    )
-    timeline = '<span><b>SUNDAY IN UTC</b></span>' + "".join(
-        f'<span><span class="t">{esc(t["t"])}</span> {esc(t["what"])}</span>'
-        for t in data["timeline"]
-    )
-    heroes = "".join(hero_card(st) for st in data["heroes"])
-    grid = "".join(grid_card(st) for st in data["grid"])
-    liners = "".join(one_liner(st) for st in data["one_liners"])
-    n_more = len(data["one_liners"])
-    first_more = data["one_liners"][0]["num"]
-    last_more = data["one_liners"][-1]["num"]
-    map_svg = world_map_svg(data["pins"])
-    n_pic = len(data["heroes"]) + len(data["grid"])
-
-    html = f"""<!DOCTYPE html>
-<html><head><meta charset="utf-8"><style>{CSS}</style></head>
-<body>
-  <div class="masthead"><span>THE WORLD IN ONE DAY</span>
-    <span>{total} DATED STORIES · {len(regions)} REGIONS · ALL FROM SUNDAY 29 NOVEMBER 2026</span></div>
-  <h1>Sunday <span class="day-num">29</span> November 2026</h1>
-  <div class="deck">{esc(data['deck'])}</div>
-  <div class="stats">{stats}</div>
-  <div class="chips">{chips}</div>
-  <div class="timeline">{timeline}</div>
-  <section class="heroes">{heroes}</section>
-  <section class="grid">{grid}</section>
-  <section class="bottom">
-    <div class="liners">
-      <div class="liners-head"><b>ALSO ON SUNDAY 29 NOVEMBER — {n_more} MORE DATED STORIES</b>
-      <span>numbers {first_more}–{last_more} · every item names its source</span></div>
-      <div class="liners-cols">{liners}</div>
-    </div>
-    <div class="mapbox">
-      <div class="mapbox-head"><b>WHERE IT HAPPENED</b><span>pins = pictured stories 1–{n_pic}</span></div>
-      {map_svg}
-    </div>
-  </section>
-  <footer class="datecheck"><div class="dc-label">DATE<br>CHECK</div><p>{esc(data['date_check'])}</p></footer>
+    d = json.load(open(os.path.join(HERE, "stories.json")))
+    total = len(d["heroes"]) + len(d["grid"]) + len(d["one_liners"])
+    counts = {}
+    for s in d["heroes"] + d["grid"]:
+        counts[REGIONS[s["num"]]] = counts.get(REGIONS[s["num"]], 0) + 1
+    for s in d["one_liners"]:
+        counts[s["region"]] = counts.get(s["region"], 0) + 1
+    chips = ''.join(f'<span class="chip">{r.upper()} <b>{n}</b></span>' for r, n in sorted(counts.items(), key=lambda kv: -kv[1]))
+    stats = ''.join(f'<div class="stat"><b>{s["n"]}</b><span>{s["label"]}</span></div>' for s in d["stats"])
+    heroes = ''
+    for s in d["heroes"]:
+        heroes += (f'<div class="hero"><div class="hero-art"><span class="num">{s["num"]}</span>{art2.scene(s["art"], 320, 88)}'
+                   f'<span class="strip">{s["strip"]}</span></div>'
+                   f'<div class="kicker">{s["kicker"]}<span class="cert">{s["cert"]}</span></div>'
+                   f'<h2>{s["headline"]}</h2><p>{s["body"]}</p><div class="why">{s["why"]}</div>'
+                   f'<div class="src">Sources: {s["source"]}</div></div>')
+    cards = ''
+    for s in d["grid"]:
+        cards += (f'<div class="card"><div class="card-art"><span class="num">{s["num"]}</span>{art2.scene(s["art"], 320, 30)}'
+                  f'<span class="strip">{s["strip"]}</span></div>'
+                  f'<div class="kicker">{s["kicker"]}<span class="cert">{s["cert"]}</span></div>'
+                  f'<h3>{s["headline"]}</h3><p>{s["body"]}</p><div class="src">{s["source"]}</div></div>')
+    def liner_html(s):
+        chip = f' <span class="lchip">{s["chip"]}</span>' if "chip" in s else ''
+        return (f'<div class="liner"><b>{s["num"]}</b> <span class="pl">{s["place"]}</span> · {s["text"]} '
+                f'<span class="so">({s["source"]})</span>{chip}</div>')
+    half = (len(d["one_liners"]) + 1) // 2
+    liners = ('<div class="col">' + ''.join(liner_html(s) for s in d["one_liners"][:half]) + '</div>'
+              '<div class="col">' + ''.join(liner_html(s) for s in d["one_liners"][half:]) + '</div>')
+    dc = d["date_check"]
+    html = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>
+<div class="mast"><span>THE WORLD IN ONE DAY</span><span>{total} DATED STORIES · {len(counts)} REGIONS · DAY 333 OF 2026</span></div>
+<h1>{d["date_line"]}</h1>
+<div class="deck">● {d["deck"]}</div>
+<div class="stats">{stats}</div>
+<div class="chips">{chips}</div>
+<div class="heroes">{heroes}</div>
+<div class="grid">{cards}</div>
+<div class="bottom">
+  <div class="liners"><h4>ALSO ON SUNDAY 29 NOVEMBER <span>· {len(d["one_liners"])} MORE DATED STORIES</span></h4><div class="cols">{liners}</div></div>
+  <div class="rail"><h4>WHERE IT HAPPENED</h4><div class="mapbox">{world_map(272, 88)}</div>
+  <h4 style="margin-top:5px">THE DAY IN UTC</h4><div class="tl">{ruler_timeline(d["timeline"], 272)}</div></div>
+</div>
+<div class="datecheck"><div class="lab">DATE<br>CHECK</div><table>
+<tr><td class="k">IN</td><td>{dc["in"]}</td></tr>
+<tr><td class="k">LEFT OUT</td><td>{dc["out"]}</td></tr>
+<tr><td class="k">OUTLETS</td><td>{dc["method"]}</td></tr></table></div>
+<div class="foot"><span>CONFIRMED: official count or several outlets · OFFICIAL: an authority's word · REPORTED: one outlet or witnesses · CLAIM: one side's word, unverified</span><span>Original drawn scenes · no photographs</span></div>
 </body></html>"""
-
     out = os.path.join(HERE, "page.html")
-    with open(out, "w") as f:
-        f.write(html)
-    print(f"wrote {out}: {total} stories, {len(regions)} regions, {len(html)} bytes html")
+    open(out, "w").write(html)
+    print(f"wrote {out}: {total} stories, {len(counts)} regions, {len(html)} bytes html")
     return out
-
 
 if __name__ == "__main__":
     build()
