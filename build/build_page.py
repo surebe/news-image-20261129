@@ -229,9 +229,9 @@ h1 .day-num { color: #b3231b; }
 .badge-sm { min-width: 15.5px; height: 15.5px; border-radius: 50%; background: #b3231b; color: #fff;
   font-weight: 800; font-size: 9.5px; text-align: center; line-height: 15.5px; margin-right: 5px; padding: 0 2px; }
 .band-text { color: #fff; font-size: 9px; font-weight: 800; letter-spacing: 0.9px; }
-.card-art { height: 21px; }
+.card-art { height: 17px; }
 .card-art svg { width: 100%; height: 100%; display: block; }
-.card-body { padding: 2.5px 6.5px 2.5px; }
+.card-body { padding: 2px 6.5px 2px; }
 .card h3 { font-family: "Noto Serif", serif; font-weight: 800; font-size: 11.3px; line-height: 1.12; color: #16324f; margin: 2px 0 2.5px; }
 .card .body { font-size: 8.0px; line-height: 1.15; }
 .card .source { font-size: 7.6px; margin-top: 3px; }
@@ -242,7 +242,7 @@ h1 .day-num { color: #b3231b; }
 .liners-head b { font-size: 11px; letter-spacing: 0.7px; color: #16324f; }
 .liners-head span { font-size: 8.6px; color: #7a6f57; font-style: italic; }
 .liners-cols { columns: 3; column-gap: 14px; margin-top: 2px; }
-.liner { font-size: 7.9px; line-height: 1.14; margin-bottom: 0.4px; break-inside: avoid; }
+.liner { font-size: 7.9px; line-height: 1.14; margin-bottom: 0.15px; break-inside: avoid; }
 .liner-num { color: #b3231b; font-weight: 800; }
 .liner-src { color: #7a6f57; }
 .mapbox { width: 252px; border: 1.2px solid #b9a888; background: #fbf7ec; padding: 5px 7px 4px; }
@@ -250,7 +250,7 @@ h1 .day-num { color: #b3231b; }
 .mapbox-head b { font-size: 10.5px; letter-spacing: 0.8px; color: #16324f; }
 .mapbox-head span { font-size: 8.2px; color: #7a6f57; }
 .mapbox svg { width: 100%; display: block; margin-top: 2px; }
-.datecheck { display: flex; gap: 9px; border: 1.8px solid #b3231b; margin-top: 2px; padding: 4px 9px 4.5px; background: #fdf3e3; }
+.datecheck { display: flex; gap: 9px; border: 1.8px solid #b3231b; margin-top: 2px; padding: 3px 9px 3.5px; background: #fdf3e3; }
 .datecheck .dc-label { color: #b3231b; font-weight: 800; font-size: 11px; letter-spacing: 0.6px; line-height: 1.15; }
 .datecheck p { font-size: 8.4px; line-height: 1.24; color: #3a372e; }
 """

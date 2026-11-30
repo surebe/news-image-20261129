@@ -1,5 +1,5 @@
 {
- "date_check": "CONFIRMED: official count or several outlets · OFFICIAL: an authority's word · REPORTED: one outlet or witnesses · CLAIM: one side's word, unverified · VOTING: polls open, no result yet. Every story happened, or was first reported, on Sunday 29 November 2026 (UTC). Left out as another day's news: Thursday's Hormuz tanker blast (26 Nov). Still to come: Spain's result, the Davis Cup final, the Qatar Grand Prix. Scenes are drawings.",
+ "date_check": "CONFIRMED: official count or several outlets · OFFICIAL: an authority's word · REPORTED: one outlet or witnesses · CLAIM: one side's word, unverified · VOTING: polls open, no result yet. Every story happened, or was first reported, on Sunday 29 November 2026 (UTC). Left out as another day's news: Thursday's Hormuz tanker blast (26 Nov). Still to come: Spain's election result. Scenes are drawings.",
  "date_line": "Sunday 29 November 2026",
  "deck": "Spain votes in a snap election · Iran claims two tankers mined off Hormuz · Taiwan's final count keeps Taipei blue",
  "grid": [
@@ -115,25 +115,25 @@
   },
   {
    "art": "tennis",
-   "body": "Alcaraz led Spain past Britain 2–0 in the semi; hosts Italy chase a fourth title.",
+   "body": "A 2–1 win in Bologna makes it four in a row for the hosts; Alcaraz led Spain past Britain in the semi.",
    "cert": "CONFIRMED",
-   "headline": "Spain face Italy in today's Davis Cup final",
+   "headline": "Italy beat Spain 2–1 for a fourth straight Davis Cup",
    "kicker": "BOLOGNA · TENNIS",
    "num": 14,
    "region": "Europe",
-   "source": "ATP · DAVIS CUP",
-   "strip": "FINAL TODAY"
+   "source": "ITF · DAVIS CUP",
+   "strip": "ITALY WIN 2–1"
   },
   {
    "art": "f1",
-   "body": "Russell's 1:21.695 beats Antonelli by 0.128s; the race starts 19:00 local.",
+   "body": "Pole man Russell finishes second and Piastri third under the Lusail lights.",
    "cert": "CONFIRMED",
-   "headline": "Russell on pole for tonight's Qatar Grand Prix",
+   "headline": "Antonelli wins the Qatar Grand Prix in Lusail",
    "kicker": "LUSAIL · MOTOR RACING",
    "num": 15,
    "region": "Middle East",
    "source": "FIA · FORMULA 1",
-   "strip": "POLE: RUSSELL"
+   "strip": "WINNER: ANTONELLI"
   }
  ],
  "heroes": [
@@ -394,6 +394,34 @@
    "region": "Latin Am.",
    "source": "Reuters",
    "text": "Innospace's test rocket reaches 28.6 km"
+  },
+  {
+   "num": 44,
+   "place": "Vatican",
+   "region": "Europe",
+   "source": "Vatican News",
+   "text": "Pope Leo XIV opens Advent, urges peace steps"
+  },
+  {
+   "num": 45,
+   "place": "Taiyuan",
+   "region": "East Asia",
+   "source": "Xinhua",
+   "text": "a Long March-6C orbits four satellites"
+  },
+  {
+   "num": 46,
+   "place": "Southland",
+   "region": "Oceania",
+   "source": "NZ Herald · FENZ",
+   "text": "ten helicopters fight the Awarua wetland blaze"
+  },
+  {
+   "num": 47,
+   "place": "Cape Canaveral",
+   "region": "N. America",
+   "source": "NASA",
+   "text": "Cygnus XL lifts 11,000 lb of cargo to the ISS"
   }
  ],
  "pins": [
