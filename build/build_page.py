@@ -82,7 +82,7 @@ h1 { font-family: "DejaVu Serif", serif; font-weight: 900; font-size: 45px; colo
 .chips { display: flex; gap: 4px; margin-top: 3px; }
 .chip { background: #16324f; color: #f6efdb; font-size: 7.9px; font-weight: 700; padding: 1.6px 6px; border-radius: 2px; }
 .chip b { color: #f2c14e; }
-.heroes { display: flex; gap: 10px; margin-top: 6px; }
+.heroes { display: flex; gap: 10px; margin-top: 5px; }
 .hero { flex: 1; border-top: 3.2px solid #16324f; }
 .hero-art { position: relative; height: 88px; margin-top: 4px; }
 .hero-art svg { width: 100%; height: 100%; display: block; }
@@ -94,22 +94,22 @@ h1 { font-family: "DejaVu Serif", serif; font-weight: 900; font-size: 45px; colo
 .hero p { font-size: 9.1px; line-height: 1.28; margin-top: 2px; }
 .why { font-size: 8.4px; font-style: italic; color: #5c5340; margin-top: 2px; line-height: 1.24; }
 .src { font-size: 7.2px; color: #8a7c5c; margin-top: 1px; }
-.grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px 10px; margin-top: 4px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3px 10px; margin-top: 3px; }
 .card { border-top: 2.4px solid #16324f; }
-.card-art { position: relative; height: 18px; margin-top: 3px; }
+.card-art { position: relative; height: 23px; margin-top: 3px; }
 .card-art svg { width: 100%; height: 100%; display: block; }
 .card .num { width: 16px; height: 16px; font-size: 9.5px; line-height: 16px; top: -5px; }
 .card .strip { font-size: 7.4px; padding: 1.6px 5px; }
 .card h3 { font-family: "DejaVu Serif", serif; font-size: 11.8px; line-height: 1.14; color: #16324f; margin-top: 2px; }
 .card p { font-size: 8.4px; line-height: 1.24; margin-top: 1px; }
 .card .kicker { font-size: 7.6px; margin-top: 3px; }
-.bottom { display: flex; gap: 14px; margin-top: 5px; }
+.bottom { display: flex; gap: 14px; margin-top: 4px; }
 .liners { flex: 2.35; }
 .liners h4, .rail h4 { font-size: 10px; font-weight: 800; letter-spacing: 1.1px; color: #16324f; border-bottom: 1.6px solid #16324f; padding-bottom: 2px; }
 .liners h4 span { color: #b3231b; }
 .cols { display: flex; gap: 16px; margin-top: 3px; }
 .col { flex: 1; }
-.liner { font-size: 7.6px; line-height: 1.12; margin-bottom: 0.6px; break-inside: avoid; }
+.liner { font-size: 7.6px; line-height: 1.12; margin-bottom: 0.3px; break-inside: avoid; }
 .liner b { color: #b3231b; }
 .liner .pl { font-weight: 800; color: #16324f; }
 .liner .so { color: #8a7c5c; }
@@ -117,7 +117,7 @@ h1 { font-family: "DejaVu Serif", serif; font-weight: 900; font-size: 45px; colo
 .rail { flex: 1; }
 .rail .mapbox { margin-top: 3px; }
 .rail .tl { margin-top: 2px; }
-.datecheck { display: flex; gap: 10px; border: 2px solid #b3231b; background: #fdf3e3; margin-top: 4px; padding: 2px 10px 3px; }
+.datecheck { display: flex; gap: 10px; border: 2px solid #b3231b; background: #fdf3e3; margin-top: 4px; padding: 2px 10px 2px; }
 .datecheck .lab { font-family: "DejaVu Serif", serif; font-weight: 900; font-size: 11px; color: #b3231b; line-height: 1.1; }
 .datecheck table { font-size: 7.8px; line-height: 1.12; border-collapse: collapse; }
 .datecheck td { padding: 0.4px 0; vertical-align: top; }
