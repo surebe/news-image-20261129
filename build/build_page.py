@@ -177,28 +177,28 @@ def one_liner(st):
 CSS = """
 @page { size: 1024px 1024px; margin: 0; }
 * { margin: 0; padding: 0; box-sizing: border-box; }
-body { width: 1024px; height: 1024px; padding: 8px 12px 8px; background: #f6efdd;
+body { width: 1024px; height: 1024px; padding: 8px 12px 5px; background: #f6efdd;
   font-family: "Noto Sans", sans-serif; color: #2b2b26; overflow: hidden; }
 .masthead { display: flex; justify-content: space-between; font-size: 10px; font-weight: 700;
-  letter-spacing: 1.6px; color: #16324f; padding-bottom: 4px; border-bottom: 2.6px solid #16324f; }
+  letter-spacing: 1.6px; color: #16324f; padding-bottom: 2px; border-bottom: 2.6px solid #16324f; }
 h1 { font-family: "Noto Serif", serif; font-weight: 900; font-size: 37.5px; color: #16324f;
-  line-height: 1.0; margin-top: 2px; }
+  line-height: 1.0; margin-top: 1px; }
 h1 .day-num { color: #b3231b; }
 .deck { font-family: "Noto Serif", serif; font-style: italic; font-weight: 700; font-size: 14.4px;
-  color: #b3231b; margin: 2px 0 5px; white-space: nowrap; }
-.stats { display: flex; border-top: 1.4px solid #c4b493; border-bottom: 1.4px solid #c4b493; padding: 1.5px 0 2.5px; }
+  color: #b3231b; margin: 2px 0 3px; white-space: nowrap; }
+.stats { display: flex; border-top: 1.4px solid #c4b493; border-bottom: 1.4px solid #c4b493; padding: 1px 0 1.5px; }
 .stat { flex: 1; text-align: center; }
 .stat + .stat { border-left: 1px solid #ddd0ae; }
 .stat b { display: block; font-family: "Noto Serif", serif; font-weight: 800; font-size: 20px; color: #16324f; }
 .stat span { font-size: 8px; letter-spacing: 0.4px; color: #7a6f57; text-transform: uppercase; white-space: nowrap; }
-.chips { display: flex; gap: 4px; margin-top: 4px; }
+.chips { display: flex; gap: 4px; margin-top: 2.5px; }
 .chip { flex: 1; text-align: center; color: #fff; font-size: 9.6px; font-weight: 700;
-  letter-spacing: 0.6px; padding: 2px 0; border-radius: 2px; }
-.timeline { display: flex; gap: 9px; background: #14181d; color: #f2ead2; margin-top: 4px;
-  padding: 2.5px 9px; font-size: 10px; white-space: nowrap; overflow: hidden; }
+  letter-spacing: 0.6px; padding: 1.5px 0; border-radius: 2px; }
+.timeline { display: flex; gap: 9px; background: #14181d; color: #f2ead2; margin-top: 3px;
+  padding: 1.5px 9px; font-size: 10px; white-space: nowrap; overflow: hidden; }
 .timeline b { color: #fff; letter-spacing: 0.8px; }
 .timeline .t { color: #e8a812; font-weight: 700; }
-.heroes { display: flex; gap: 9px; margin-top: 4px; }
+.heroes { display: flex; gap: 9px; margin-top: 3px; }
 .hero { flex: 1; border: 1.2px solid #b9a888; background: #fbf7ec; }
 .hero-art { position: relative; height: 54px; }
 .hero-art svg { width: 100%; height: 100%; display: block; }
@@ -206,7 +206,7 @@ h1 .day-num { color: #b3231b; }
   background: #b3231b; color: #fff; font-weight: 800; font-size: 12.5px; text-align: center; line-height: 21px; }
 .fact-strip { position: absolute; left: 0; right: 0; bottom: 0; background: rgba(16,38,62,0.92);
   color: #fff; text-align: center; font-weight: 800; font-size: 11.5px; letter-spacing: 1.2px; padding: 3px 0; }
-.hero-body { padding: 5px 8px 4px; }
+.hero-body { padding: 3px 8px 4px; }
 .hero .body { font-size: 9.2px; line-height: 1.24; }
 .kicker-row { display: flex; justify-content: space-between; align-items: center; }
 .kicker { font-size: 9.3px; font-weight: 700; letter-spacing: 1.1px; color: #20507e; }
@@ -223,26 +223,26 @@ h1 .day-num { color: #b3231b; }
 .chart-bar { height: 5px; display: inline-block; }
 .chart-pct { font-size: 8.4px; font-weight: 700; color: #33322b; }
 .chart-note { font-size: 8.8px; font-style: italic; color: #7a6f57; margin-top: 3px; }
-.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-top: 4px; }
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 3px; }
 .card { border: 1.2px solid #b9a888; background: #fbf7ec; overflow: hidden; }
 .band { display: flex; align-items: center; background: #16324f; height: 14.5px; padding: 0 6px 0 3px; }
 .badge-sm { min-width: 15.5px; height: 15.5px; border-radius: 50%; background: #b3231b; color: #fff;
   font-weight: 800; font-size: 9.5px; text-align: center; line-height: 15.5px; margin-right: 5px; padding: 0 2px; }
 .band-text { color: #fff; font-size: 9px; font-weight: 800; letter-spacing: 0.9px; }
-.card-art { height: 27px; }
+.card-art { height: 21px; }
 .card-art svg { width: 100%; height: 100%; display: block; }
-.card-body { padding: 3.5px 6.5px 3.5px; }
+.card-body { padding: 2.5px 6.5px 2.5px; }
 .card h3 { font-family: "Noto Serif", serif; font-weight: 800; font-size: 11.3px; line-height: 1.12; color: #16324f; margin: 2px 0 2.5px; }
 .card .body { font-size: 8.0px; line-height: 1.15; }
 .card .source { font-size: 7.6px; margin-top: 3px; }
-.bottom { display: flex; gap: 10px; margin-top: 4px; }
+.bottom { display: flex; gap: 10px; margin-top: 2px; }
 .liners { flex: 1; }
 .liners-head { display: flex; justify-content: space-between; align-items: baseline;
-  border-bottom: 1.4px solid #16324f; padding-bottom: 2.5px; }
+  border-bottom: 1.4px solid #16324f; padding-bottom: 1.5px; }
 .liners-head b { font-size: 11px; letter-spacing: 0.7px; color: #16324f; }
 .liners-head span { font-size: 8.6px; color: #7a6f57; font-style: italic; }
-.liners-cols { columns: 3; column-gap: 14px; margin-top: 4px; }
-.liner { font-size: 7.9px; line-height: 1.14; margin-bottom: 1.0px; break-inside: avoid; }
+.liners-cols { columns: 3; column-gap: 14px; margin-top: 2px; }
+.liner { font-size: 7.9px; line-height: 1.14; margin-bottom: 0.4px; break-inside: avoid; }
 .liner-num { color: #b3231b; font-weight: 800; }
 .liner-src { color: #7a6f57; }
 .mapbox { width: 252px; border: 1.2px solid #b9a888; background: #fbf7ec; padding: 5px 7px 4px; }
@@ -250,7 +250,7 @@ h1 .day-num { color: #b3231b; }
 .mapbox-head b { font-size: 10.5px; letter-spacing: 0.8px; color: #16324f; }
 .mapbox-head span { font-size: 8.2px; color: #7a6f57; }
 .mapbox svg { width: 100%; display: block; margin-top: 2px; }
-.datecheck { display: flex; gap: 9px; border: 1.8px solid #b3231b; margin-top: 4px; padding: 4px 9px 4.5px; background: #fdf3e3; }
+.datecheck { display: flex; gap: 9px; border: 1.8px solid #b3231b; margin-top: 2px; padding: 4px 9px 4.5px; background: #fdf3e3; }
 .datecheck .dc-label { color: #b3231b; font-weight: 800; font-size: 11px; letter-spacing: 0.6px; line-height: 1.15; }
 .datecheck p { font-size: 8.4px; line-height: 1.24; color: #3a372e; }
 """

@@ -1,11 +1,11 @@
 {
- "date_check": "CONFIRMED: official count or several outlets · OFFICIAL: an authority's word · REPORTED: one outlet or witnesses · CLAIM: one side's word, unverified · VOTING: polls open, no result yet. Every story happened, or was first reported, on Sunday 29 November 2026 (UTC). Left out as other days' news: Thursday's Hormuz tanker blast (26 Nov) · Benghazi sea-drone strike (22 Nov) · US Air Force cloud breach + Kenya Mackenzie verdict (Fri 27) · Myanmar genocide ruling (background). The Kunar depot blew up Saturday; only Sunday's confirmed toll counts here. Still to come: Spain's result, the Davis Cup final and the Qatar Grand Prix. Scenes are drawings, not photographs.",
+ "date_check": "CONFIRMED: official count or several outlets · OFFICIAL: an authority's word · REPORTED: one outlet or witnesses · CLAIM: one side's word, unverified · VOTING: polls open, no result yet. Every story happened, or was first reported, on Sunday 29 November 2026 (UTC). Left out as another day's news: Thursday's Hormuz tanker blast (26 Nov). Still to come: Spain's result, the Davis Cup final, the Qatar Grand Prix. Scenes are drawings.",
  "date_line": "Sunday 29 November 2026",
  "deck": "Spain votes in a snap election · Iran claims two tankers mined off Hormuz · Taiwan's final count keeps Taipei blue",
  "grid": [
   {
    "art": "dome_vote",
-   "body": "Labor's 12-year run ends; the Coalition sweeps the state and Jess Wilson is premier-elect. One Nation tops 20%.",
+   "body": "Labor's 12-year run ends; the Coalition sweeps the state, Jess Wilson premier-elect.",
    "cert": "CONFIRMED",
    "headline": "Coalition wins Victoria; Wilson, 36, to be premier",
    "kicker": "MELBOURNE · ELECTION",
@@ -16,7 +16,7 @@
   },
   {
    "art": "podiums",
-   "body": "The caretaker PM proposes a rotation: his rival would sit first. They meet on Sunday; Eisenkot has not accepted.",
+   "body": "The caretaker PM offers a rotation, his rival first; Eisenkot has not accepted.",
    "cert": "REPORTED",
    "headline": "Netanyahu offers Eisenkot the first turn as PM",
    "kicker": "JERUSALEM · POLITICS",
@@ -27,7 +27,7 @@
   },
   {
    "art": "school_blast",
-   "body": "The depot that blew up beside the school Saturday is blamed on negligence; most victims are children, 15 in hospital.",
+   "body": "The depot blast beside the school is blamed on negligence; most victims are children.",
    "cert": "CONFIRMED",
    "headline": "School blast toll stands at 10 dead, 110 hurt",
    "kicker": "ASADABAD · DISASTER",
@@ -38,7 +38,7 @@
   },
   {
    "art": "wedding_strike",
-   "body": "Aircraft bombed a house readied for a wedding; a market and a school were also hit across three days of raids.",
+   "body": "Aircraft bombed a house readied for a wedding; a market and a school were also hit.",
    "cert": "REPORTED",
    "headline": "Strikes kill 21 at a wedding; 60 dead in three days",
    "kicker": "MOE BYE · WAR",
@@ -49,7 +49,7 @@
   },
   {
    "art": "funeral",
-   "body": "The two guards are buried as MSF's staff toll reaches 17. Israel says, without evidence, they were Hamas members.",
+   "body": "The two guards are buried as MSF's toll reaches 17. Israel calls them Hamas, without evidence.",
    "cert": "REPORTED",
    "headline": "Funerals held for two MSF watchmen killed in Gaza",
    "kicker": "GAZA CITY · WAR",
@@ -60,7 +60,7 @@
   },
   {
    "art": "intercepts",
-   "body": "Air defences intercept missiles aimed at the capital early Sunday; Houthi claims of hits on the airport are unconfirmed.",
+   "body": "Air defences stop missiles aimed at the capital; claimed airport hits are unconfirmed.",
    "cert": "REPORTED",
    "headline": "Saudi defences stop three Houthi missiles",
    "kicker": "RIYADH · WAR",
@@ -71,7 +71,7 @@
   },
   {
    "art": "drones_night",
-   "body": "Kyiv says 141 of 162 Russian drones were downed; strikes hit 10 places across the country, seven of them in Nizhyn.",
+   "body": "Kyiv says 141 of 162 drones were downed; strikes hit 10 places, seven in Nizhyn.",
    "cert": "OFFICIAL",
    "headline": "Ukraine counts 162 drones in the night barrage",
    "kicker": "KYIV · WAR",
@@ -82,7 +82,7 @@
   },
   {
    "art": "quake_city",
-   "body": "Off Manhattan Beach in the morning; more than 40 aftershocks follow, with no major damage reported.",
+   "body": "Off Manhattan Beach in the morning; 40 aftershocks follow, no major damage.",
    "cert": "CONFIRMED",
    "headline": "M5.0 quake rattles Los Angeles, 40 aftershocks",
    "kicker": "LOS ANGELES · EARTHQUAKE",
@@ -93,7 +93,7 @@
   },
   {
    "art": "swiss_ballot",
-   "body": "Four questions in one day: a VAT rise for pensions, fireworks curbs, a couples' tax change and arms-export rules.",
+   "body": "Four questions in a day: VAT for pensions, fireworks curbs, a couples' tax change, arms exports.",
    "cert": "VOTING",
    "headline": "Swiss vote on pensions, fireworks and taxes",
    "kicker": "BERN · REFERENDUM",
@@ -104,7 +104,7 @@
   },
   {
    "art": "protest",
-   "body": "Thousands face water cannon outside government buildings; some 30 hurt as anti-corruption protests grow.",
+   "body": "Thousands face water cannon at government buildings; some 30 hurt as protests grow.",
    "cert": "REPORTED",
    "headline": "Tear gas at Tirana protest demanding Rama quit",
    "kicker": "TIRANA · UNREST",
@@ -115,7 +115,7 @@
   },
   {
    "art": "tennis",
-   "body": "Alcaraz led Spain past Britain 2–0 in the semi-final; hosts Italy chase a fourth title in Bologna.",
+   "body": "Alcaraz led Spain past Britain 2–0 in the semi; hosts Italy chase a fourth title.",
    "cert": "CONFIRMED",
    "headline": "Spain face Italy in today's Davis Cup final",
    "kicker": "BOLOGNA · TENNIS",
@@ -126,7 +126,7 @@
   },
   {
    "art": "f1",
-   "body": "Russell 1:21.695 beats Antonelli by 0.128s to pole; the race starts 19:00 local under the lights.",
+   "body": "Russell's 1:21.695 beats Antonelli by 0.128s; the race starts 19:00 local.",
    "cert": "CONFIRMED",
    "headline": "Russell on pole for tonight's Qatar Grand Prix",
    "kicker": "LUSAIL · MOTOR RACING",
@@ -139,7 +139,7 @@
  "heroes": [
   {
    "art": "ballot_box",
-   "body": "38.7 million voters choose 350 Congress seats; 176 make a majority. Sánchez called the vote on 5 October after parliament blocked his housing plan.",
+   "body": "38.7 million choose 350 Congress seats; 176 make a majority. Sánchez called the vote over his blocked housing plan.",
    "cert": "REPORTED",
    "chart": [
     {
@@ -172,7 +172,7 @@
   },
   {
    "art": "tanker",
-   "body": "The Revolutionary Guard says two tankers exploded on mines near Khasab; one burns north of the strait. The ships are unnamed; Washington calls it a fabrication.",
+   "body": "The Guard says two tankers exploded on mines near Khasab; one burns north of the strait. The ships are unnamed; Washington calls it a fabrication.",
    "cert": "CLAIM",
    "fact_strip": "TWO TANKERS — CLAIM",
    "headline": "Iran says two more tankers struck mines off Hormuz",
@@ -184,7 +184,7 @@
   },
   {
    "art": "taiwan",
-   "body": "The final count: KMT 11 of 22 posts, DPP 10, one independent. Chiang Wan-an holds Taipei with 53.7%; the DPP flips Taichung. The nuclear referendum passes 7,434,677 to 4,557,768.",
+   "body": "The final count: KMT 11 of 22 posts, DPP 10, one independent. Chiang holds Taipei with 53.7%; the DPP flips Taichung. The referendum passes 7,434,677 to 4,557,768.",
    "cert": "CONFIRMED",
    "fact_strip": "KMT 11 · DPP 10",
    "headline": "Final count: KMT keeps Taipei, DPP doubles its map",
@@ -208,7 +208,7 @@
    "place": "Moscow",
    "region": "Europe",
    "source": "Reuters",
-   "text": "Russia claims 1,246 Ukrainian drones downed overnight",
+   "text": "Russia claims 1,246 Ukrainian drones downed",
    "chip": "CLAIM"
   },
   {
@@ -230,7 +230,7 @@
    "place": "Ankara",
    "region": "Middle East",
    "source": "Wire reports",
-   "text": "Iran gas deal with Turkey to run to 2032",
+   "text": "an Iran gas deal with Turkey to 2032",
    "chip": "CLAIM"
   },
   {
@@ -294,7 +294,7 @@
    "place": "Ecuador",
    "region": "Latin Am.",
    "source": "Wire reports",
-   "text": "local elections held under a 92,000-strong guard",
+   "text": "local elections, a 92,000-strong guard",
    "chip": "VOTING"
   },
   {
@@ -309,7 +309,7 @@
    "place": "Niger State",
    "region": "Africa",
    "source": "Wire reports",
-   "text": "bandits kill 14 and burn 50 houses"
+   "text": "bandits kill 14, burn 50 houses"
   },
   {
    "num": 32,
@@ -317,6 +317,83 @@
    "region": "S. & C. Asia",
    "source": "myKhel",
    "text": "India women beat China 3–1, a fourth hockey title"
+  },
+  {
+   "num": 33,
+   "place": "London",
+   "region": "Europe",
+   "source": "UK govt",
+   "text": "pensions dept confirms a deliberate cyberattack"
+  },
+  {
+   "num": 34,
+   "place": "Twickenham",
+   "region": "Europe",
+   "source": "Sky · France 24",
+   "text": "France beat South Africa 40–34, a first Nations title"
+  },
+  {
+   "num": 35,
+   "place": "London",
+   "region": "Europe",
+   "source": "Sky · Reuters",
+   "text": "Arsenal 2–2 Man City, and a VAR row"
+  },
+  {
+   "num": 36,
+   "place": "Geneva",
+   "region": "Europe",
+   "source": "FIDE · ChessBase",
+   "text": "Sindarov beats Gukesh in game 5, leads 3–2"
+  },
+  {
+   "num": 37,
+   "place": "Vienna",
+   "region": "Europe",
+   "source": "Yahoo · WaPo",
+   "text": "OPEC+ holds output; the 2027 quotas wait until June"
+  },
+  {
+   "num": 38,
+   "place": "Riyadh",
+   "region": "Middle East",
+   "source": "Reuters",
+   "text": "Pakistan confirms its troops are sent to Saudi Arabia"
+  },
+  {
+   "num": 39,
+   "place": "Baghdad",
+   "region": "Middle East",
+   "source": "Press TV",
+   "text": "a court gives life to seven French IS members"
+  },
+  {
+   "num": 40,
+   "place": "Astana",
+   "region": "S. & C. Asia",
+   "source": "Kazinform",
+   "text": "a snap local-council vote, turnout 58.55%"
+  },
+  {
+   "num": 41,
+   "place": "Myanmar",
+   "region": "S. & C. Asia",
+   "source": "Xinhua",
+   "text": "a bus plunges into a ravine; 22 dead"
+  },
+  {
+   "num": 42,
+   "place": "Kinshasa",
+   "region": "Africa",
+   "source": "Reuters · AFP",
+   "text": "Ebola cases in Congo pass 6,000"
+  },
+  {
+   "num": 43,
+   "place": "Brazil",
+   "region": "Latin Am.",
+   "source": "Reuters",
+   "text": "Innospace's test rocket reaches 28.6 km"
   }
  ],
  "pins": [
